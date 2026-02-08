@@ -8,6 +8,7 @@ namespace FirstSeleniumTests.Pages
         private By _usernameField = By.Id("user-name");
         private By _passwordField = By.Id("password");
         private By _loginButton = By.Id("login-button");
+        private By _errorMessage = By.CssSelector("[data-test='error']"); 
 
         public LoginPage(IWebDriver driver)
         {
@@ -29,11 +30,28 @@ namespace FirstSeleniumTests.Pages
             _driver.FindElement(_loginButton).Click();
         }
 
+        public IWebElement GetErrorMessage()
+        {
+            return _driver.FindElement(_errorMessage);
+        }
+
+        public bool IsErrorMessageDisplayed()
+        {
+            try
+            {
+                return _driver.FindElement(_errorMessage).Displayed;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public void Login(string username, string password)
         {
             EnterUsername(username);
             EnterPassword(password);
             ClickLogin();
         }
-    }
+    } 
 }

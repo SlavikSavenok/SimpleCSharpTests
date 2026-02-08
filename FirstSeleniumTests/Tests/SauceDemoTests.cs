@@ -26,8 +26,7 @@ namespace FirstSeleniumTests.Tests
         {           
             LoginPage.Login("test", "123");
 
-            IWebElement error = Driver.FindElement(By.CssSelector("[data-test='error']"));
-    
+            IWebElement error = LoginPage.GetErrorMessage();
             Assert.That(error.Text, Does.Contain("Epic sadface"));
         }
     }
