@@ -5,7 +5,7 @@ using OpenQA.Selenium;
 namespace FirstSeleniumTests.Tests
 {
     [TestFixture]
-    public class SauceDemoTests : BaseGuiTest
+    public class LoginTests : BaseGuiTest
     {
         [Test]
         public void LoginTest()
